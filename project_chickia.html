@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chickia — John Ng</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal:       #1A7A7A;
+  --teal-dark:  #0F5454;
+  --teal-light: #5EC4C4;
+  --bg:         #0a0f0f;
+  --bg2:        #0d1515;
+  --bg3:        #111c1c;
+  --text:       #e8f0f0;
+  --muted:      #7a9e9e;
+  --white:      #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(10,15,15,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26,122,122,0.15);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.nav-logo .jn {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+.nav-logo .jn span { color: var(--teal-light); }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid rgba(26,122,122,0.4);
+  border-radius: 3px;
+  color: var(--teal-light);
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(26,122,122,0.15);
+  border-color: var(--teal-light);
+}
+
+/* ── MUSIC TOGGLE ── */
+.music-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(26,122,122,0.2);
+  border: 1px solid rgba(94,196,196,0.3);
+  color: var(--teal-light);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+.music-btn:hover {
+  background: rgba(26,122,122,0.4);
+  border-color: var(--teal-light);
+  transform: scale(1.1);
+}
+
+.music-btn.muted { opacity: 0.4; }
+
+/* ── HERO ── */
+.project-hero {
+  padding: 140px 60px 80px;
+  border-bottom: 1px solid rgba(26,122,122,0.12);
+}
+
+.project-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+
+.project-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -2px;
+  line-height: 0.95;
+  margin-bottom: 24px;
+}
+
+.project-title span { color: var(--teal-light); }
+
+.project-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.meta-value {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ── SECTIONS ── */
+.project-section {
+  padding: 70px 60px;
+  max-width: 900px;
+}
+
+.project-section + .project-section {
+  border-top: 1px solid rgba(26,122,122,0.1);
+}
+
+.section-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.section-title span { color: var(--teal-light); }
+
+.project-section p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.project-section p strong { color: var(--text); font-weight: 500; }
+
+.contrib-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.contrib-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.contrib-list li::before {
+  content: '▸';
+  color: var(--teal);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contrib-list li strong { color: var(--text); font-weight: 500; }
+
+.screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.screenshots-grid img {
+  width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--bg3);
+  border: 1px solid rgba(26,122,122,0.15);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tag {
+  padding: 4px 12px;
+  background: rgba(26,122,122,0.1);
+  border: 1px solid rgba(94,196,196,0.2);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--teal-light);
+  text-transform: uppercase;
+}
+
+footer {
+  padding: 30px 60px;
+  border-top: 1px solid rgba(26,122,122,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+}
+
+footer p { font-size: 12px; color: rgba(122,158,158,0.4); }
+
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: rgba(255,255,255,0.2);
+}
+
+.footer-logo span { color: rgba(94,196,196,0.3); }
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .project-hero, .project-section { padding-left: 24px; padding-right: 24px; }
+  footer { padding: 24px; flex-direction: column; gap: 10px; text-align: center; }
+}
+
+/* ── HERO FADE-IN ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.project-tag   { animation: fadeUp 0.7s 0.1s ease both; }
+.project-title { animation: fadeUp 0.7s 0.3s ease both; }
+.project-desc  { animation: fadeUp 0.7s 0.45s ease both; }
+.project-meta  { animation: fadeUp 0.7s 0.55s ease both; }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.rd1 { transition-delay: 0.12s; }
+.rd2 { transition-delay: 0.24s; }
+.rd3 { transition-delay: 0.36s; }
+
+/* ── LIST ITEM STAGGER ── */
+.contrib-list li {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.contrib-list li.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.contrib-list li:nth-child(2) { transition-delay: 0.13s; }
+.contrib-list li:nth-child(3) { transition-delay: 0.26s; }
+
+/* ── SCREENSHOT HOVER ── */
+.screenshots-grid img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: zoom-in;
+}
+.screenshots-grid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 36px rgba(26,122,122,0.25);
+}
+
+/* ── VIDEO EMBED ── */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg3);
+  border: 1px solid rgba(26,122,122,0.2);
+  margin-top: 16px;
+}
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ── TAG POP-IN ── */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.tag-list.visible .tag {
+  animation: popIn 0.35s ease both;
+}
+.tag-list.visible .tag:nth-child(1) { animation-delay: 0.05s; }
+.tag-list.visible .tag:nth-child(2) { animation-delay: 0.12s; }
+.tag-list.visible .tag:nth-child(3) { animation-delay: 0.19s; }
+.tag-list.visible .tag:nth-child(4) { animation-delay: 0.26s; }
+.tag-list.visible .tag:nth-child(5) { animation-delay: 0.33s; }
+.tag { opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- ── BGM ── -->
+<audio id="bgm" src="assets/games-screenshots/chickia_BGM.mp3" loop preload="auto"></audio>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="jn">J<span>N</span></div>
+  </a>
+  <a href="index.html#portfolio" class="back-btn">← Back to Portfolio</a>
+</nav>
+
+<!-- ── FLOATING MUSIC BUTTON ── -->
+<button class="music-btn" id="musicBtn" title="Toggle BGM">♪</button>
+
+<!-- ── HERO ── -->
+<div class="project-hero">
+  <div class="project-tag">Game Project · 2024</div>
+  <h1 class="project-title">Chic<span>kia</span></h1>
+
+  <div class="project-meta">
+    <div class="meta-item">
+      <div class="meta-label">Role</div>
+      <div class="meta-value">Programmer · Sound Designer</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Engine</div>
+      <div class="meta-value">Unity (C#)</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Genre</div>
+      <div class="meta-value">2D Adventure</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Team</div>
+      <div class="meta-value">5-Person Team</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Year</div>
+      <div class="meta-value">2024</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── OVERVIEW ── -->
+<div class="project-section">
+  <div class="section-label reveal">Overview</div>
+  <h2 class="section-title reveal rd1">About the <span>Game</span></h2>
+  <p class="reveal rd1">
+    Chickia is a <strong>2D adventure game</strong> where we follow a rebellious teenage chicken who still lives with his mother.
+    Fed up with his lazy ways, his mother forces him to do house chores — and when that's done,
+    sends him off to work in Chapter 2.
+  </p>
+  <p class="reveal rd2">
+    The game intertwines <strong>chicken characters with Singaporean culture</strong>, playing on the local slang
+    <em>"pai kai"</em> (Hokkien for a troublemaking delinquent). It was built by a <strong>5-person team</strong> as a love letter
+    to local humour and everyday life.
+  </p>
+
+  <div class="tag-list reveal rd2">
+    <span class="tag">Unity</span>
+    <span class="tag">C#</span>
+    <span class="tag">GarageBand</span>
+    <span class="tag">2D Adventure</span>
+    <span class="tag">Singapore Culture</span>
+  </div>
+</div>
+
+<!-- ── MY CONTRIBUTIONS ── -->
+<div class="project-section">
+  <div class="section-label reveal">My Role</div>
+  <h2 class="section-title reveal rd1">What I <span>Did</span></h2>
+  <ul class="contrib-list">
+    <li><span><strong>Programmed the scoring system and sound effects</strong> for player feedback, triggering the correct and lose SFX at the right moments</span></li>
+    <li><span><strong>Contributed to level design and storyline</strong>, helping shape the narrative arc from the chores in Chapter 1 to going to work in Chapter 2</span></li>
+    <li><span><strong>Composed and produced all original SFX and BGM</strong> using GarageBand — all audio is entirely original work made to match the game's local, lighthearted theme</span></li>
+  </ul>
+</div>
+
+<!-- ── SCREENSHOTS ── -->
+<div class="project-section">
+  <div class="section-label reveal">Media</div>
+  <h2 class="section-title reveal rd1">Gameplay & <span>Screenshots</span></h2>
+  <div class="video-wrap reveal rd1">
+    <iframe
+      src="https://www.youtube.com/embed/2L5aFfep2kg?start=34"
+      title="Chickia Gameplay"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <div class="video-wrap reveal rd2" style="margin-top: 16px;">
+    <iframe
+      src="https://www.youtube.com/embed/x4hAdq4CjqQ"
+      title="Chickia Gameplay Recording"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <div class="screenshots-grid reveal rd2" style="margin-top: 20px;">
+    <img src="assets/games-screenshots/chikia_mainmenu.png" alt="Chickia main menu">
+    <!-- Add more screenshot <img> tags here -->
+  </div>
+</div>
+
+<!-- ── REFLECTIONS ── -->
+<div class="project-section">
+  <div class="section-label reveal">Retrospective</div>
+  <h2 class="section-title reveal rd1">Reflections & <span>Learnings</span></h2>
+  <p class="reveal rd1">
+    Chickia was my first experience <strong>composing and producing all original audio for a game</strong> — every SFX and BGM track was made from scratch in GarageBand. That was a steeper learning curve than I expected. Matching the music energy to gameplay pacing, and making sure sounds triggered at exactly the right moments, required a lot of trial and error. I learned that audio is far more intertwined with game feel than it appears on paper.
+  </p>
+  <p class="reveal rd2">
+    On the programming side, building the scoring system taught me to think carefully about <strong>player feedback loops</strong> — what information the player needs at what moment, and how code and audio work together to communicate it. If I could revisit this project, I'd involve playtesting much earlier in the audio design process rather than fine-tuning at the end.
+  </p>
+  <p class="reveal rd3">
+    Working in a 5-person team also sharpened my ability to <strong>communicate design intent across disciplines</strong>. Aligning on narrative direction and level flow with teammates who each had different visions was challenging but rewarding — it pushed me to articulate ideas more clearly and compromise thoughtfully.
+  </p>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Designed & built by John Ng.</p>
+  <div class="footer-logo">J<span>N</span></div>
+</footer>
+
+<script>
+const bgm = document.getElementById('bgm');
+const btn = document.getElementById('musicBtn');
+let playing = false;
+
+function tryAutoplay() {
+  bgm.volume = 0.5;
+  bgm.play().then(() => {
+    playing = true;
+    btn.textContent = '♪';
+    btn.classList.remove('muted');
+  }).catch(() => {
+    playing = false;
+    btn.textContent = '♪';
+    btn.classList.add('muted');
+  });
+}
+
+btn.addEventListener('click', () => {
+  if (playing) {
+    bgm.pause();
+    playing = false;
+    btn.textContent = '♪';
+    btn.classList.add('muted');
+  } else {
+    bgm.play();
+    playing = true;
+    btn.textContent = '♪';
+    btn.classList.remove('muted');
+  }
+});
+
+window.addEventListener('load', tryAutoplay);
+
+// Fallback: try on first user interaction if autoplay was blocked
+document.addEventListener('click', () => {
+  if (!playing) {
+    bgm.play().then(() => {
+      playing = true;
+      btn.classList.remove('muted');
+    });
+  }
+}, { once: true });
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── LIST ITEM STAGGER ──
+const listItems = document.querySelectorAll('.contrib-list li');
+const listObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      listObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+listItems.forEach(li => listObs.observe(li));
+</script>
+
+</body>
+</html>

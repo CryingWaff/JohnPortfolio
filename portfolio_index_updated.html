@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Ng — Game Designer & Programmer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal:       #1A7A7A;
+  --teal-dark:  #0F5454;
+  --teal-light: #5EC4C4;
+  --bg:         #0a0f0f;
+  --bg2:        #0d1515;
+  --bg3:        #111c1c;
+  --text:       #e8f0f0;
+  --muted:      #7a9e9e;
+  --white:      #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* ── NAV ──────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(10,15,15,0);
+  transition: background 0.4s, padding 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(10,15,15,0.92);
+  backdrop-filter: blur(12px);
+  padding: 14px 60px;
+  border-bottom: 1px solid rgba(26,122,122,0.15);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.nav-logo .jn {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.nav-logo .jn span { color: var(--teal-light); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--teal-light); }
+
+/* ── HERO ─────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* animated grid bg */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,122,122,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,122,122,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 20s linear infinite;
+}
+
+@keyframes gridDrift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* teal glow */
+#hero::after {
+  content: '';
+  position: absolute;
+  top: -200px; left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,122,122,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 1.7s 0.4s forwards;
+}
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  color: var(--white);
+  opacity: 0;
+  animation: fadeUp 1.7s 0.7s forwards, glitch 9s 2s infinite;
+}
+
+.hero-name .accent { color: var(--teal-light); }
+
+.hero-desc {
+  margin-top: 28px;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 1.7s 1.05s forwards;
+}
+
+.hero-cta {
+  margin-top: 40px;
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 1.7s 1.4s forwards;
+}
+
+.btn-primary {
+  padding: 13px 30px;
+  background: var(--teal);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+.btn-outline {
+  padding: 13px 30px;
+  border: 1px solid rgba(26,122,122,0.5);
+  color: var(--teal-light);
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.btn-outline:hover { border-color: var(--teal-light); transform: translateY(-2px); }
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 1.3s 1.8s forwards;
+}
+
+.scroll-hint span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--teal);
+  animation: lineGrow 1.5s 1.5s ease-out forwards;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@keyframes lineGrow { to { transform: scaleX(1); } }
+
+/* ── SECTION SHARED ───────────────────────────────────── */
+section {
+  padding: 100px 60px;
+}
+
+.section-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 50px;
+}
+
+.section-title span { color: var(--teal-light); }
+
+/* ── ABOUT ────────────────────────────────────────────── */
+#about {
+  background: var(--bg2);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1100px;
+}
+
+.about-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.about-text p strong { color: var(--text); font-weight: 500; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skill-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.skill-bar {
+  height: 2px;
+  background: rgba(26,122,122,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 50%, var(--teal) 100%);
+  background-size: 200% 100%;
+  border-radius: 2px;
+  width: 0;
+  transition: width 1s ease;
+  animation: shimmer 2.5s linear infinite;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.stat-box {
+  padding: 28px;
+  background: rgba(26,122,122,0.06);
+  border: 1px solid rgba(26,122,122,0.15);
+  border-radius: 6px;
+}
+
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--teal-light);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── PORTFOLIO ────────────────────────────────────────── */
+#portfolio {
+  background: var(--bg);
+}
+
+.portfolio-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(26,122,122,0.15);
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 10px 22px 14px;
+  background: none;
+  border: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--teal-light);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.tab-btn.active { color: var(--white); }
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn:hover { color: var(--text); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* gallery grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.gallery-grid.wide {
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg3);
+  cursor: pointer;
+  group: true;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item.landscape img {
+  aspect-ratio: 16/9;
+}
+
+.gallery-item video {
+  width: 100%;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,15,15,0.95) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-item:hover img { transform: scale(1.04); }
+
+.gallery-overlay h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.gallery-overlay p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.item-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(26,122,122,0.3);
+  border: 1px solid rgba(94,196,196,0.3);
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 8px;
+}
+
+/* coming soon card */
+.coming-soon {
+  border: 1px dashed rgba(26,122,122,0.25);
+  border-radius: 6px;
+  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: rgba(26,122,122,0.4);
+  transition: border-color 0.3s;
+}
+
+.coming-soon:hover {
+  border-color: rgba(26,122,122,0.5);
+  color: var(--teal);
+}
+
+.coming-soon .plus {
+  font-size: 32px;
+  font-weight: 300;
+}
+
+.coming-soon span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ── INTERNSHIP ───────────────────────────────────────── */
+#internship {
+  background: var(--bg2);
+}
+
+.internship-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.company-card {
+  padding: 28px;
+  background: rgba(26,122,122,0.06);
+  border: 1px solid rgba(26,122,122,0.2);
+  border-radius: 8px;
+}
+
+.company-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.company-role {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 20px;
+}
+
+.company-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.contribution-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contribution-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.contribution-list li::before {
+  content: '▸';
+  color: var(--teal);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── RESUME ───────────────────────────────────────────── */
+#resume {
+  background: var(--bg);
+  text-align: center;
+}
+
+.resume-box {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.resume-box p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+/* ── CONTACT ──────────────────────────────────────────── */
+#contact {
+  background: var(--bg2);
+  padding-right: 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.contact-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.contact-info p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.contact-link:hover { color: var(--teal-light); }
+
+.link-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 60px;
+}
+
+.form-input {
+  padding: 13px 16px;
+  background: rgba(26,122,122,0.06);
+  border: 1px solid rgba(26,122,122,0.2);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus { border-color: var(--teal); }
+.form-input::placeholder { color: var(--muted); }
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* ── FOOTER ───────────────────────────────────────────── */
+footer {
+  padding: 30px 60px;
+  border-top: 1px solid rgba(26,122,122,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+}
+
+footer p {
+  font-size: 12px;
+  color: rgba(122,158,158,0.4);
+}
+
+footer .footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: rgba(255,255,255,0.2);
+}
+
+footer .footer-logo span { color: rgba(94,196,196,0.3); }
+
+/* ── LIGHTBOX ─────────────────────────────────────────── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-inner {
+  position: relative;
+  max-width: 80vw;
+  max-height: 85vh;
+}
+
+.lightbox-inner img, .lightbox-inner video {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -16px; right: -16px;
+  width: 36px; height: 36px;
+  background: var(--teal);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ── ANIMATIONS ───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* stagger delays */
+.reveal:nth-child(2) { transition-delay: 0.15s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.45s; }
+.reveal:nth-child(5) { transition-delay: 0.6s; }
+
+/* ── REVEAL CARD (portfolio) ──────────────────────────── */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(70px) scale(0.92);
+  transition:
+    opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-card:nth-child(1) { transition-delay: 0s; }
+.reveal-card:nth-child(2) { transition-delay: 0.12s; }
+.reveal-card:nth-child(3) { transition-delay: 0.24s; }
+.reveal-card:nth-child(4) { transition-delay: 0.36s; }
+.reveal-card:nth-child(5) { transition-delay: 0.48s; }
+.reveal-card:nth-child(6) { transition-delay: 0.60s; }
+
+/* ── GLITCH ───────────────────────────────────────────── */
+@keyframes glitch {
+  0%, 89%, 100% { text-shadow: none; }
+  90%  { text-shadow:  3px 0 rgba(94,196,196,.85), -3px 0 rgba(220,80,80,.65); }
+  92%  { text-shadow: -4px 0 rgba(94,196,196,.85),  4px 0 rgba(220,80,80,.65); }
+  94%  { text-shadow: none; }
+  96%  { text-shadow:  2px 0 rgba(94,196,196,.6); }
+  98%  { text-shadow: none; }
+}
+
+/* ── FLOAT ────────────────────────────────────────────── */
+@keyframes floatBox {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+.stat-box:nth-child(1) { animation: floatBox 4s ease-in-out 0s   infinite; }
+.stat-box:nth-child(2) { animation: floatBox 4s ease-in-out 0.6s infinite; }
+.stat-box:nth-child(3) { animation: floatBox 4s ease-in-out 1.2s infinite; }
+.stat-box:nth-child(4) { animation: floatBox 4s ease-in-out 1.8s infinite; }
+
+/* ── SHIMMER ──────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ── HERO TAGLINE ─────────────────────────────────────── */
+@keyframes gradientShift {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.hero-tagline {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(17px, 2.2vw, 26px);
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--teal-light), #fff, var(--teal-light));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s linear infinite;
+  margin-bottom: 6px;
+}
+.hero-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+  margin-top: 14px;
+}
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--teal-light);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.75s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── GALLERY NOTE ─────────────────────────────────────── */
+.gallery-note {
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.6;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* ── GAME CARDS ───────────────────────────────────────── */
+.game-card {
+  border: 1px dashed rgba(26,122,122,0.3);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg3);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.game-card:hover {
+  border-color: rgba(94,196,196,0.5);
+  box-shadow: 0 8px 32px rgba(26,122,122,0.14);
+  transform: translateY(-4px);
+}
+.game-card-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+.game-card-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.game-card-meta {
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+}
+
+.game-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 24px 28px;
+  min-height: 180px;
+}
+.game-cs-badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 1px solid rgba(26,122,122,0.4);
+  border-radius: 2px;
+  color: var(--teal);
+}
+.game-card-plus {
+  font-size: 28px;
+  font-weight: 300;
+  color: rgba(26,122,122,0.4);
+  line-height: 1;
+}
+.game-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+  text-align: center;
+}
+.game-card-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(26,122,122,0.12);
+  display: flex;
+  justify-content: center;
+}
+.repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 22px;
+  border: 1px solid rgba(26,122,122,0.4);
+  border-radius: 3px;
+  color: var(--teal-light);
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.repo-btn:hover {
+  background: rgba(26,122,122,0.15);
+  border-color: var(--teal-light);
+  transform: translateY(-2px);
+}
+.repo-btn svg { width: 13px; height: 13px; fill: currentColor; }
+.repo-btn-cs {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 22px;
+  border: 1px dashed rgba(26,122,122,0.2);
+  border-radius: 3px;
+  color: rgba(122,158,158,0.35);
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+/* ── HERO PHOTO ───────────────────────────────────────── */
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  width: 100%;
+  max-width: 1080px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-photo-wrap {
+  flex-shrink: 0;
+  opacity: 0;
+  animation: fadeUp 1.8s 1.5s forwards;
+  position: relative;
+}
+
+.hero-photo-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 45%;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(to top, rgba(10,15,15,0.55) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-photo {
+  width: 260px;
+  height: 310px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  border: 1px solid rgba(94,196,196,0.45);
+  box-shadow:
+    0 0 0 1px rgba(94,196,196,0.15),
+    0 0 30px rgba(94,196,196,0.3),
+    0 0 80px rgba(26,122,122,0.25),
+    0 20px 60px rgba(0,0,0,0.5);
+  display: block;
+  filter: brightness(0.9) saturate(0.82);
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 620px;
+}
+
+@media (max-width: 900px) {
+  .hero-inner { flex-direction: column-reverse; gap: 32px; align-items: flex-start; }
+  .hero-photo { width: 160px; height: 190px; }
+}
+
+/* ── CYCLING ROLE ─────────────────────────────────────── */
+.hero-role-line {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 10px;
+  font-weight: 300;
+}
+#cyclingRole {
+  color: var(--teal-light);
+  font-weight: 500;
+}
+
+/* ── SEND TOAST ───────────────────────────────────────── */
+.send-toast {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(26,122,122,0.95);
+  border: 1px solid rgba(94,196,196,0.4);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 14px 28px;
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 300;
+  white-space: nowrap;
+}
+.send-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.btn-primary.sent {
+  background: #1a5c3a;
+  pointer-events: none;
+  transform: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  #hero { padding: 0 24px; }
+  section { padding: 70px 24px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-name { font-size: 52px; }
+  footer { padding: 24px; flex-direction: column; gap: 10px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="jn">J<span>N</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#internship">Work Experience</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Game Designer & Programmer</div>
+      <h1 class="hero-name">John<br><span class="accent">Ng.</span></h1>
+      <p class="hero-desc">
+        <span class="hero-tagline">With games, anything's possible.</span>
+        <span class="hero-role-line">I'm an aspiring <span id="cyclingRole"></span><span class="typing-cursor"></span></span>
+        <span class="hero-sub">Singapore Polytechnic · Diploma in Media Arts & Design · Class of 2026</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="assets/games-screenshots/profilepicture.jpg" alt="John Ng">
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">About <span>Me</span></h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a game designer and programmer who specialises in crafting <strong>intricate mechanics and immersive gameplay</strong>. 
+        I've built projects ranging from 2D narrative adventure games and children's learning apps to 
+        <strong>3D roguelike tower defenses</strong> with deep balancing systems — and even VR and AR experiences on the Oculus Rift.
+      </p>
+      <p>
+        On top of design and code, I also dabble in creating <strong>original background music and sound effects</strong> for my games, 
+        and I enjoy illustrating in Procreate whenever the project calls for it.
+      </p>
+      <p>
+        I'm always pushing to make games that feel <strong>both polished and meaningful</strong> — 
+        systems that reward curiosity and leave players wanting one more round.
+      </p>
+
+      <div class="skills-grid" style="margin-top: 32px;">
+        <div class="skill-item"><div class="skill-name">Game Design</div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Autodesk Maya</div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Substance Painter</div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Procreate</div><div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Figma</div><div class="skill-bar"><div class="skill-fill" data-width="60%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">Python</div><div class="skill-bar"><div class="skill-fill" data-width="40%"></div></div></div>
+        <div class="skill-item"><div class="skill-name">MuseScore / GarageBand</div><div class="skill-bar"><div class="skill-fill" data-width="60%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Games Built</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Industry Award</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">2D+3D</div>
+        <div class="stat-label">Game Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">VR+AR</div>
+        <div class="stat-label">Oculus Rift Projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO ── -->
+<section id="portfolio">
+  <div class="section-label">My Work</div>
+  <h2 class="section-title">Portfolio <span>Gallery</span></h2>
+
+  <div class="portfolio-tabs">
+    <button class="tab-btn active" onclick="switchTab('games-tab', this)">Games</button>
+    <button class="tab-btn" onclick="switchTab('internship-tab', this)">Internship — TrappedSG</button>
+    <button class="tab-btn" onclick="switchTab('misc-tab', this)">Miscellaneous</button>
+  </div>
+
+  <!-- GAMES TAB -->
+  <div class="tab-panel active" id="games-tab">
+    <p class="gallery-note">* Game art and assets by respective team members. I contributed as game designer and programmer.</p>
+    <div class="gallery-grid wide">
+
+      <div class="game-card reveal-card">
+        <img src="assets/games-screenshots/chikia_mainmenu.png" class="game-card-thumb" alt="Chickia main menu">
+        <div class="game-card-body">
+          <div class="game-card-title">Chickia</div>
+          <div class="game-card-meta">2024</div>
+        </div>
+        <div class="game-card-footer">
+          <a href="project_chickia.html" class="repo-btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="game-card reveal-card">
+        <img src="assets/games-screenshots/HDBCats_mainmenu.png" class="game-card-thumb" alt="HDB Cats main menu">
+        <div class="game-card-body">
+          <div class="game-card-title">HDB Cats</div>
+          <div class="game-card-meta">2025</div>
+        </div>
+        <div class="game-card-footer">
+          <a href="project_hdbcats.html" class="repo-btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="game-card reveal-card">
+        <img src="assets/games-screenshots/AlphaZoo_mainmenu.png" class="game-card-thumb" alt="Alpha Zoo main menu">
+        <div class="game-card-body">
+          <div class="game-card-title">Alpha Zoo</div>
+          <div class="game-card-meta">Arty Learning · Final Year Project · WIP</div>
+        </div>
+        <div class="game-card-footer">
+          <a href="project_alphazoo.html" class="repo-btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="game-card reveal-card">
+        <img src="assets/games-screenshots/projectonward_mainmenu.jpeg" class="game-card-thumb" alt="Project Onwards main menu">
+        <div class="game-card-body">
+          <div class="game-card-title">Operation: Onward</div>
+          <div class="game-card-meta">2026</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+            <span style="font-size:9px; font-family:'Syne',sans-serif; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; padding:3px 10px; background:rgba(255,200,50,0.1); border:1px solid rgba(255,200,50,0.35); border-radius:2px; color:#f5c842;">🏆 Industry Choice Award</span>
+            <span style="font-size:9px; font-family:'Syne',sans-serif; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; padding:3px 10px; background:rgba(26,122,122,0.1); border:1px solid rgba(94,196,196,0.25); border-radius:2px; color:var(--teal-light);">MAD Grad Showcase</span>
+          </div>
+        </div>
+        <div class="game-card-footer">
+          <a href="project_onwards.html" class="repo-btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="game-card reveal-card">
+        <img src="assets/games-screenshots/SteedTyping.png" class="game-card-thumb" alt="Steed Typing Game">
+        <div class="game-card-body">
+          <div class="game-card-title">Steed Typing Game</div>
+          <div class="game-card-meta">Solo Developer · WIP</div>
+        </div>
+        <div class="game-card-footer">
+          <span class="repo-btn-cs">Coming Soon</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INTERNSHIP TAB -->
+  <div class="tab-panel" id="internship-tab">
+    <p class="gallery-note">* All artwork and designs were created by me during my internship at TrappedSG and remain the property of TrappedSG.</p>
+    <div class="gallery-grid">
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/trapped_comic1.png')">
+        <img src="assets/games-screenshots/trapped_comic1.png" alt="TrappedSG Q&A Comic 1">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Q&A Comic Strip 1</h3>
+          <p>Social media comic series · Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/trapped_comic2.png')">
+        <img src="assets/games-screenshots/trapped_comic2.png" alt="TrappedSG Q&A Comic 2">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Q&A Comic Strip 2</h3>
+          <p>Social media comic series · Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/trapped_comic3.png')">
+        <img src="assets/games-screenshots/trapped_comic3.png" alt="TrappedSG Q&A Comic 3">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Q&A Comic Strip 3</h3>
+          <p>Social media comic series · Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/trapped_comic4.png')">
+        <img src="assets/games-screenshots/trapped_comic4.png" alt="TrappedSG Q&A Comic 4">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Q&A Comic Strip 4</h3>
+          <p>Social media comic series · Procreate</p>
+        </div>
+      </div>
+
+      <!-- Website banner (landscape) -->
+      <div class="gallery-item landscape reveal-card" onclick="openLightbox('assets/games-screenshots/trapped_banner.png')">
+        <img src="assets/games-screenshots/trapped_banner.png" alt="TrappedSG website banner">
+        <div class="gallery-overlay">
+          <div class="item-tag">Web Design</div>
+          <h3>Website Banner</h3>
+          <p>Illustrated game masters banner · Procreate</p>
+        </div>
+      </div>
+
+      <!-- Labour Day video -->
+      <div class="gallery-item reveal-card" onclick="openLightboxVideo('assets/games-screenshots/trapped_labourday.mp4')">
+        <video src="assets/games-screenshots/trapped_labourday.mp4" muted loop autoplay playsinline></video>
+        <div class="gallery-overlay">
+          <div class="item-tag">Animation</div>
+          <h3>Labour Day Post</h3>
+          <p>Animated holiday content</p>
+        </div>
+      </div>
+
+      <!-- Hari Raya still -->
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/trapped_hariraya.png')">
+        <img src="assets/games-screenshots/trapped_hariraya.png" alt="TrappedSG Hari Raya Post">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Hari Raya Post</h3>
+          <p>Seasonal holiday poster · Procreate</p>
+        </div>
+      </div>
+
+      <!-- Hari Raya animated loop -->
+      <div class="gallery-item reveal-card" onclick="openLightboxVideo('assets/games-screenshots/trapped_harirayaloop.mp4')">
+        <video src="assets/games-screenshots/trapped_harirayaloop.mp4" muted loop autoplay playsinline></video>
+        <div class="gallery-overlay">
+          <div class="item-tag">Animation</div>
+          <h3>Hari Raya Loop</h3>
+          <p>Animated holiday post · Procreate</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MISC TAB -->
+  <div class="tab-panel" id="misc-tab">
+    <div class="gallery-grid">
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc1.png')">
+        <img src="assets/games-screenshots/misc1.png" alt="Misc Work 1">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 1</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc2.png')">
+        <img src="assets/games-screenshots/misc2.png" alt="Misc Work 2">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 2</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc3.png')">
+        <img src="assets/games-screenshots/misc3.png" alt="Misc Work 3">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 3</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc4.png')">
+        <img src="assets/games-screenshots/misc4.png" alt="Misc Work 4">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 4</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc5.png')">
+        <img src="assets/games-screenshots/misc5.png" alt="Misc Work 5">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 5</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc6.png')">
+        <img src="assets/games-screenshots/misc6.png" alt="Misc Work 6">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 6</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc7.png')">
+        <img src="assets/games-screenshots/misc7.png" alt="Misc Work 7">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 7</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc8.png')">
+        <img src="assets/games-screenshots/misc8.png" alt="Misc Work 8">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 8</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc9.png')">
+        <img src="assets/games-screenshots/misc9.png" alt="Misc Work 9">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 9</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc10.png')">
+        <img src="assets/games-screenshots/misc10.png" alt="Misc Work 10">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 10</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal-card" onclick="openLightbox('assets/games-screenshots/misc11.png')">
+        <img src="assets/games-screenshots/misc11.png" alt="Misc Work 11">
+        <div class="gallery-overlay">
+          <div class="item-tag">Illustration</div>
+          <h3>Work 11</h3>
+          <p>Procreate</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ── INTERNSHIP DETAIL ── -->
+<section id="internship">
+  <div class="section-label">Work Experience</div>
+  <h2 class="section-title">Internship at <span>TrappedSG</span></h2>
+
+  <div class="internship-intro">
+    <div class="company-card reveal">
+      <div class="company-name">TrappedSG</div>
+      <div class="company-role">Digital Design · Sound · Customer Experience</div>
+      <div class="company-desc">
+        TrappedSG is one of Singapore's top-rated escape room companies with over 6,600 Google reviews 
+        and a 4.9-star rating. During my internship, I contributed across digital content, 
+        sound design, and customer-facing experience.
+      </div>
+    </div>
+
+    <ul class="contribution-list reveal">
+      <li><span>Designed and illustrated <strong>website and email marketing banners</strong> in Procreate for all corporate offerings — escape rooms, treasure hunts, and Floor is Lava</span></li>
+      <li><span>Created a series of <strong>Q&A comic strips and short animations</strong> for social media to answer customer questions in a fun, branded format</span></li>
+      <li><span>Produced <strong>seasonal holiday posters</strong> for social media (National Day, Hari Raya, and more)</span></li>
+      <li><span>Redesigned the <strong>escape room ambient SFX and background music</strong> to deepen immersion</span></li>
+      <li><span>Consistently <strong>top-rated employee</strong> by Google review count on multiple occasions</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── RESUME ── -->
+<section id="resume">
+  <div class="section-label">CV</div>
+  <h2 class="section-title">My <span>Resume</span></h2>
+  <div class="resume-box reveal">
+    <p>
+      Download my full CV for a detailed overview of my education, project experience, skills, and achievements.
+    </p>
+    <a href="assets/JohnNg_Resume.pdf" class="btn-primary" download>Download Resume (PDF)</a>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label">Say Hello</div>
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Let's work<br>together.</h3>
+      <p>
+        Open to internships, freelance projects, game jams, or just a conversation about games and design.
+      </p>
+      <div class="contact-links">
+        <div class="contact-link" style="cursor:default;">
+          <div class="link-dot"></div>
+          spjohnng@gmail.com
+        </div>
+        <a href="https://www.linkedin.com/in/john-ng-sp/" class="contact-link" target="_blank">
+          <div class="link-dot"></div>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <input type="text"  id="formName"    class="form-input" placeholder="Your Name">
+      <input type="email" id="formEmail"   class="form-input" placeholder="Your Email">
+      <textarea           id="formMessage" class="form-input" placeholder="Message..."></textarea>
+      <button id="sendBtn" class="btn-primary" style="border:none; cursor:pointer;" onclick="handleSend()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Designed & built by John Ng.</p>
+  <div class="footer-logo" style="font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:2px; color:rgba(255,255,255,0.2);">J<span style="color:rgba(94,196,196,0.3);">N</span></div>
+</footer>
+
+<!-- ── SEND TOAST ── -->
+<div class="send-toast" id="sendToast">Message sent!</div>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightboxInner">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── SCROLL RESTORATION ──
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// Strip any URL hash so the browser can't anchor-jump to a section on refresh
+if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+window.scrollTo(0, 0);
+// Safari restores scroll after 'load', so we force top again there too
+window.addEventListener('load', () => window.scrollTo(0, 0));
+
+// ── CYCLING ROLE TYPEWRITER ──
+(function () {
+  const el = document.getElementById('cyclingRole');
+  if (!el) return;
+  const roles = [
+    'Game Designer', 'Unity C# Programmer', 'Procreate Artist',
+    '3D Modeller', 'Sound Designer', 'Figma UI Designer', 'Python Developer'
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  function tick() {
+    const word = roles[ri];
+    if (!deleting) {
+      el.textContent = word.slice(0, ci + 1);
+      ci++;
+      if (ci === word.length) { deleting = true; setTimeout(tick, 1800); return; }
+      setTimeout(tick, 70 + Math.random() * 30);
+    } else {
+      el.textContent = word.slice(0, ci - 1);
+      ci--;
+      if (ci === 0) {
+        deleting = false;
+        ri = (ri + 1) % roles.length;
+        setTimeout(tick, 350);
+        return;
+      }
+      setTimeout(tick, 35);
+    }
+  }
+  setTimeout(tick, 900);
+})();
+
+// ── COUNTER ANIMATION ──
+(function () {
+  function countUp(el, to, suffix, dur) {
+    const step = (ts, start) => {
+      const prog = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(prog * to) + suffix;
+      if (prog < 1) requestAnimationFrame(ts2 => step(ts2, start));
+    };
+    requestAnimationFrame(ts => step(ts, ts));
+  }
+  const statsSection = document.querySelector('.about-stats');
+  if (!statsSection) return;
+  let counted = false;
+  new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      statsSection.querySelectorAll('.stat-number').forEach(el => {
+        const raw = el.textContent.trim();
+        if (raw === '4+') countUp(el, 4, '+', 1200);
+        else if (raw === '1') countUp(el, 1, '', 700);
+      });
+    }
+  }, { threshold: 0.5 }).observe(statsSection);
+})();
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── REVEAL ON SCROLL ──
+const reveals = document.querySelectorAll('.reveal, .reveal-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // animate skill bars when about section visible
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(r => observer.observe(r));
+
+// ── TABS ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── LIGHTBOX ──
+const lightbox = document.getElementById('lightbox');
+const lightboxInner = document.getElementById('lightboxInner');
+
+function openLightbox(src) {
+  lightboxInner.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img src="${src}" alt="">`;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openLightboxVideo(src) {
+  lightboxInner.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <video src="${src}" controls autoplay style="max-height:85vh;"></video>`;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// ── SEND BUTTON FEEDBACK ──
+function handleSend() {
+  const name    = document.getElementById('formName').value.trim();
+  const email   = document.getElementById('formEmail').value.trim();
+  const message = document.getElementById('formMessage').value.trim();
+  if (!name || !email || !message) {
+    // shake the empty fields
+    [document.getElementById('formName'), document.getElementById('formEmail'), document.getElementById('formMessage')]
+      .forEach(el => {
+        if (!el.value.trim()) {
+          el.style.borderColor = 'rgba(220,80,80,0.6)';
+          el.style.animation = 'shake 0.35s ease';
+          setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 400);
+        }
+      });
+    return;
+  }
+  const btn   = document.getElementById('sendBtn');
+  const toast = document.getElementById('sendToast');
+  btn.textContent = 'Sent ✓';
+  btn.classList.add('sent');
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.classList.remove('sent');
+      document.getElementById('formName').value = '';
+      document.getElementById('formEmail').value = '';
+      document.getElementById('formMessage').value = '';
+    }, 350);
+  }, 3000);
+}
+
+function closeLightbox(e) {
+  if (e && e.target !== lightbox && !e.target.classList.contains('lightbox-close')) return;
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  lightboxInner.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()">×</button>`;
+}
+</script>
+</body>
+</html>
